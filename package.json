@@ -15,7 +15,7 @@
   "devDependencies": {
     "movie-editer-schema": "github:keigo-hisazumi/movie-editer-schema#28dd07cc912d7f37f13e11af20e7df676ab6203a",
     "typescript": "~6.0.3",
-    "vite": "^8.4.0",
+    "vite": "^8.4.1",
     "vitest": "^5.1.2"
   }
 }
