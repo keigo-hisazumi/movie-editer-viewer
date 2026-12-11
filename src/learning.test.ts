@@ -84,7 +84,34 @@ describe('学習のセクション', () => {
     expect(html).toContain('edit.srt と比べて：そのまま 37、強調の文字にした 1、カットで外した 1');
     expect(html).toContain('強調の文字にした：0.2秒 「さようなら」→「［さようなら］」');
     expect(html).toContain('カットで外した：元動画 03:42.500 「一般人我々が」→「」');
-    expect(html).toContain('（851CHIKARA-YOWAKU）');
+    expect(html).toContain('（フォント 851CHIKARA-YOWAKU）');
+  });
+  it('強調のスタイル・エフェクト・登場の動き、締めのセリフの先出し、テンプレート、画像のエフェクトを出す', () => {
+    const f: Finish = {
+      ...finish,
+      source: 'prproj',
+      moved: [{ start: 0, end: 1.7, src: '00:28:59.267', said: 'おわり', hook: true }],
+      emphasis: [
+        {
+          start: 2.9, end: 3.3, text: 'しゃぶ葉', track: 4, over_caption: true, style: '黄金', fonts: ['Keifont'],
+          pos: [270, 960], scale: 120, effects: ['ウィグル'], transitions: [{ at: 'in', name: 'ポップ' }],
+        },
+        { start: 5, end: 6, text: 'ふつう', track: 3, over_caption: false, as_caption: true, style: '大森字幕' },
+      ],
+      emphasis_styles: [{ style: '黄金', count: 1, fonts: ['Keifont'], effects: ['ウィグル'], transitions: ['登場：ポップ'], texts: ['しゃぶ葉'] }],
+      images: [{ start: 1, end: 2, name: 'a.png', track: 5, scale: 50, pos: null, effects: ['ブラー'], transitions: [{ at: 'out', name: 'フェード' }] }],
+      templates: [{ start: 0, end: 30, name: 'コメントテンプレ_v3.1.aegraphic', track: 6 }],
+    };
+    const html = finishRows(f).map(([k, v]) => `${k}:${v}`).join('\n');
+    expect(html).toContain('締めのセリフを冒頭に');
+    expect(html).toContain('強調のスタイル:黄金 1 個');
+    expect(html).toContain('［黄金］');
+    expect(html).toContain('フォント Keifont、エフェクト ウィグル、登場：ポップ');
+    expect(html).toContain('（120% 位置 270, 960）');
+    expect(html).toContain('（字幕と同じスタイル）');
+    expect(html).toContain('エフェクト ブラー、退場：フェード');
+    expect(html).toContain('テンプレート:');
+    expect(html).toContain('コメントテンプレ_v3.1.aegraphic');
   });
   it('全体の学びは出さず、トップページへのリンクにする', () => {
     const html = learnSection(data, new Map(), '/viewer/');
