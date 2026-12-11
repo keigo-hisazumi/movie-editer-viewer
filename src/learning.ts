@@ -86,6 +86,21 @@ function learnRows(r: LearnBrief): [string, string][] {
   return rows;
 }
 
+/** トランジション（登場・退場の動き）の表示 */
+function transition(t: { at: 'in' | 'out'; name: string }): string {
+  return `${t.at === 'in' ? '登場' : '退場'}：${t.name}`;
+}
+
+/** フォント・エフェクト・登場と退場の動きを小さく添える（無ければ空） */
+function extras(fonts: string[], effects: string[], transitions: string[]): string {
+  const parts = [
+    fonts.length ? `フォント ${fonts.map(esc).join('・')}` : '',
+    effects.length ? `エフェクト ${effects.map(esc).join('・')}` : '',
+    transitions.length ? transitions.map(esc).join('・') : '',
+  ].filter(Boolean);
+  return parts.length ? `<span class='muted small'>（${parts.join('、')}）</span>` : '';
+}
+
 /** 人が仕上げたショートの作り（learn.json の finish） */
 export function finishRows(f: Finish): [string, string][] {
   const rows: [string, string][] = [['仕上がり', `${f1(f.duration)}秒（<code>${esc(f.xml)}</code>、元動画のクリップ ${f.clips} 個）`]];
@@ -104,7 +119,15 @@ export function finishRows(f: Finish): [string, string][] {
     rows.push(['寄りの動き', lines(f.zoom_moves.map((z) => `${z.start.toFixed(2)}〜${z.end.toFixed(2)}秒 ${esc(z.from)}% → ${esc(z.to)}%${said(z)}`))]);
   }
   if (f.moved.length) {
-    rows.push(['先に出した所', lines(f.moved.map((m) => `${f1(m.start)}〜${f1(m.end)}秒 ← 元動画 ${esc(m.src.slice(3))}${said(m)}`))]);
+    rows.push([
+      '先に出した所',
+      lines(
+        f.moved.map(
+          (m) =>
+            `${f1(m.start)}〜${f1(m.end)}秒 ← 元動画 ${esc(m.src.slice(3))}${m.hook ? " <span class='chip'>締めのセリフを冒頭に</span>" : ''}${said(m)}`,
+        ),
+      ),
+    ]);
   }
   if (f.gaps.length) {
     rows.push([
@@ -134,17 +157,47 @@ export function finishRows(f: Finish): [string, string][] {
     );
     rows.push(['字幕の直し', `<div class='muted small'>${esc(cc.base)} と比べて：${counts}</div>${lines(items)}`]);
   }
+  if (f.emphasis_styles?.length) {
+    rows.push([
+      '強調のスタイル',
+      lines(
+        f.emphasis_styles.map(
+          (x) =>
+            `${esc(x.style ?? '（スタイルなし）')} ${x.count} 個` +
+            extras(x.fonts, x.effects, x.transitions) +
+            (x.texts?.length ? `<div class='muted small'>${x.texts.map(esc).join(' / ')}</div>` : ''),
+        ),
+      ),
+    ]);
+  }
   rows.push([
     '強調の文字',
     lines(
       f.emphasis.map(
         (x) =>
           `${f1(x.start)}秒 <strong>${esc(x.text)}</strong>${x.over_caption ? "<span class='muted small'>（字幕に重ねる）</span>" : ''}` +
-          `${x.font ? `<span class='muted small'>（${esc(x.font)}）</span>` : ''}${said(x)}`,
+          (x.as_caption ? "<span class='muted small'>（字幕と同じスタイル）</span>" : '') +
+          `${x.style ? `<span class='muted small'>［${esc(x.style)}］</span>` : ''}` +
+          extras(x.fonts ?? (x.font ? [x.font] : []), x.effects ?? [], (x.transitions ?? []).map(transition)) +
+          (x.pos || x.scale != null ? `<span class='muted small'>（${x.scale != null ? `${esc(x.scale)}%` : ''}${x.pos ? ` 位置 ${esc(x.pos.join(', '))}` : ''}）</span>` : '') +
+          said(x),
       ),
     ),
   ]);
-  rows.push(['画像', lines(f.images.map((x) => `${f1(x.start)}〜${f1(x.end)}秒 ${esc(x.name)}<span class='muted small'>（${esc(x.scale)}%）</span>${said(x)}`))]);
+  rows.push([
+    '画像',
+    lines(
+      f.images.map(
+        (x) =>
+          `${f1(x.start)}〜${f1(x.end)}秒 ${esc(x.name)}<span class='muted small'>（${esc(x.scale)}%）</span>` +
+          extras([], x.effects ?? [], (x.transitions ?? []).map(transition)) +
+          said(x),
+      ),
+    ),
+  ]);
+  if (f.templates?.length) {
+    rows.push(['テンプレート', lines(f.templates.map((x) => `${f1(x.start)}〜${f1(x.end)}秒 ${esc(x.name)}${said(x)}`))]);
+  }
   rows.push(['効果音', lines(f.se.map((x) => `${x.start.toFixed(2)}秒 ${esc(x.name)}${said(x)}`))]);
   rows.push(['BGM', lines(f.bgm.map((x) => `${f1(x.start)}〜${f1(x.end)}秒 ${esc(x.name)}（${f1(x.from)}秒から、${sign(x.db)}dB）`))]);
   for (const n of f.notes) rows.push(['注意', `<span class=err>${esc(n)}</span>`]);
