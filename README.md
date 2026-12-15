@@ -8,8 +8,8 @@
 
 - movie-editer の `serve` と同じ内容を、Firestore 経由でスマホなどから表示
 - 元動画（movie-editer の `video_dir` の録画）の一覧と、それぞれの処理の状態
-- ボタンで段階式の処理を頼む：トピックを作る → トピックを選んでカット（フィラー・無音・関係ない話を詰めた XML とタイトル案）を作る → Filmora で微調整・仕上げた XML をカットと比べて学習させる（次からのカットとショートの仕上げに生かす。Mac の movie-editer が受け取って処理し、進み具合と結果が出る）
-- トピックごとのカット・微調整した XML・ショートの状態
+- ボタンで段階式の処理を頼む：トピックを作る → トピックを選んでカット（フィラー・無音・関係ない話を詰めたカットとタイトル案）を作る → （Mac の studio で直し、Premiere で仕上げた後に）学習させる（次からのカットとショートの仕上げに生かす。Mac の movie-editer が受け取って処理し、進み具合と結果が出る）
+- トピックごとのカット・仕上げたもの（Premiere のプロジェクトか書き出した XML）・ショートの状態
 - 動画ごとの出力の一覧（トピック・カット・ショートの数、更新日時）
 - トピックの一覧と、YouTube の概要欄に貼れるチャプター
 - カット（見出し・タイトル案・外した話）
@@ -19,20 +19,23 @@
 
 ## 使い方
 
-1. movie-editer で `prepare`・`topics`・`cut`・`learn` などを実行すると、その動画の記録が Firestore に自動で送られる（まとめて送り直すときは `python -m shorts publish`）。
+1. movie-editer で `prepare`・`topics`・`cut`・`learn`・`short` などが終わると、その動画の記録が Firestore に自動で送られる（Mac で常駐している serve も数分ごとに出力フォルダを見て、変わった動画を送り直す。まとめて送り直すときは `python -m shorts publish`）。
 2. 公開先を開き、メールアドレスとパスワードでログインする。
 3. 一覧から動画を選ぶ。
 
-ブラウザから頼むときは、Mac で movie-editer の `python -m shorts watch` を起動したままにしておきます。依頼は Firestore の `requests` に書かれ、watch が Claude Code で処理し、終わると動画のページに出ます。
+ブラウザから頼むには、Mac で [movie-editer-studio](https://github.com/keigo-hisazumi/movie-editer-studio) が常駐している必要があります（studio が movie-editer の `shorts serve --watch` を動かし続け、Mac をスリープさせません）。依頼は Firestore の `requests` に書かれ、serve が受け取って Claude Code で順に処理し、終わると動画のページに出ます。studio のホームはこのビューアと同じ画面で、studio から出した依頼もここに出ます。
 
 1. 「元動画」の一覧で「トピックを作る」を押す（文字起こしとトピック一覧だけを作る）
-2. 動画のページのトピック一覧で、ショートにするトピックにチェックを入れて「選んだトピックのカットを作る」を押す（Mac の `output/<動画名>/topic_XX/` に、カットだけの XML とタイトル案ができる）
-3. Mac の Filmora でカットの XML を開いて微調整し（字幕・画像・効果音・BGM などを付けて仕上げてもよい）、FCP7 XML として同じ `topic_XX/` フォルダに書き出す（名前は自由）
-4. 動画のページで、そのトピックの「学習させる」を押す（書き出した XML をカットの XML と比べ、人が直したところを movie-editer の `cut_learning.md` に次からのカットの決め方として、仕上がりを `short_learning.md` に次からのショートの仕上げ方として書く。ショートは作らない）。読み取ったことは動画のページの「学習」に出る
+2. 動画のページのトピック一覧で、ショートにするトピックにチェックを入れて「選んだトピックのカットを作る」を押す（Mac の `output/<動画名>/topic_XX/` に、カット（`edit.json` と XML）とタイトル案・見出しができる）
+3. Mac の studio でカットを開き、区間と字幕をフレーム単位で直して保存し、「ショートを作る」を押す（BGM・効果音・画像・字幕のスタイル・画面の文字の型を付けた Premiere のプロジェクトが `topic_XX/` にできる）
+4. Premiere で仕上げて保存する（動画の書き出し・YouTube への投稿は手で行う）
+5. 動画のページで、そのトピックの「学習させる」を押す（仕上げたプロジェクトをカットと比べ、人が直したところを movie-editer の `cut_learning.md` に次からのカットの決め方として、仕上がりを `short_learning.md` に次からのショートの仕上げ方として書く。ショートは作らない）。読み取ったことは動画のページの「学習」に出る
+
+前のように Filmora で微調整して FCP7 XML を `topic_XX/` に書き出したものも、「学習させる」で学べます。
 
 ## Firebase の設定
 
-初回の設定（Firebase プロジェクト・Firestore のルール・ログイン用のアカウント・movie-editer の鍵・GitHub Pages）は [docs/firebase-setup.md](docs/firebase-setup.md) にまとめています。データは Firestore の `videos` コレクションに動画 1 本 1 ドキュメントで入り、中身は movie-editer の `shorts/publish.py` が書く JSON です。元動画の一覧は `sources/all`、ブラウザからの依頼は `requests` に入ります（movie-editer の `shorts/remote.py`）。
+初回の設定（Firebase プロジェクト・Firestore のルール・ログイン用のアカウント・movie-editer の鍵・GitHub Pages）は [docs/firebase-setup.md](docs/firebase-setup.md) にまとめています。データは Firestore の `videos` コレクションに動画 1 本 1 ドキュメントで入り、中身は movie-editer の `shorts/publish.py` が書く JSON です。元動画の一覧は `sources/all`、学び（`cut_learning.md`・`short_learning.md`）は `sources/learning`、ブラウザと studio からの依頼は `requests` に入ります（movie-editer の `shorts/remote.py`。studio からのものは `origin: studio`）。データの形は [movie-editer-schema](https://github.com/keigo-hisazumi/movie-editer-schema) が正本です。
 
 ## 技術スタック
 
