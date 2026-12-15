@@ -82,9 +82,9 @@ export function stageBar(v: VideoData, ctx: StageCtx | null): string {
   if (!v.topics?.length) return '';
   const steps =
     "<ol class='muted small steps'>" +
-    '<li>ショートにするトピックにチェックを入れて「カットを作る」→ フィラー・無音・関係ない話を詰めたカットだけの XML とタイトル案ができます</li>' +
-    '<li>Filmora で <code>topic_XX/</code> のカットの XML を開いて微調整し、FCP7 XML として同じフォルダに書き出します（名前は自由）</li>' +
-    '<li>そのトピックの「学習させる」→ 書き出した XML をカットの XML と比べ、直したところを次からのカットの決め方として覚えます（ショートは作りません）</li>' +
+    '<li>ショートにするトピックにチェックを入れて「カットを作る」→ フィラー・無音・関係ない話を詰めたカットとタイトル案ができます</li>' +
+    '<li>Mac の studio でカットと字幕を直し、「ショートを作る」で Premiere のプロジェクトを作って Premiere で仕上げます（<code>topic_XX/</code> に保存）</li>' +
+    '<li>そのトピックの「学習させる」→ 仕上げたものをカットと比べ、直したところを次からのカットの決め方・ショートの仕上げ方として覚えます（ショートは作りません）</li>' +
     '</ol>';
   if (!ctx) return `${steps}<p class='muted small'>依頼の状態を読み込み中…</p>`;
   if (!ctx.rel) {
@@ -125,7 +125,7 @@ function cutCard(tc: TopicCut, title: string): string {
     [
       'ファイル',
       lines(tc.files.map((f) => `<code>${esc(f)}</code>`)) +
-        "<div class='muted small'>カットの XML を Filmora で微調整し、FCP7 XML としてこのフォルダに書き出す（名前は自由）</div>",
+        "<div class='muted small'>studio でカットと字幕を直し、Premiere で仕上げたプロジェクトがこのフォルダに入ると「学習させる」が出る</div>",
     ],
   ];
   return foldCard(

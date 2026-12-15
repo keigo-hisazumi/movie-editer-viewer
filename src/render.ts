@@ -135,7 +135,7 @@ function shortCard(s: Short, id: string = s.name): string {
             `${esc(t.name)}：<strong>${esc(t.text)}</strong>` +
             `<span class='muted small'>（${esc(t.font)}、${g(t.size)}、${esc(t.color)}）</span>`,
         ),
-      ) + "<div class='muted small'>XML には入らないので Filmora でテキストを足す</div>",
+      ) + "<div class='muted small'>Premiere では画面の文字の型（overlay.prproj）を重ねる。見出し1行目はここの文字</div>",
     ],
     ['BGM・効果音', lines(sound)],
     ['画像', lines(images)],
@@ -144,7 +144,7 @@ function shortCard(s: Short, id: string = s.name): string {
     [
       'ファイル',
       lines((memo.files ?? []).map((f) => `<code>${esc(f.name)}</code>：${esc(f.desc)}`)) +
-        "<div class='muted small'>XML は Filmora の ファイル ▸ メディアの読み込み ▸ タイムライン XML の読み込み で開く</div>",
+        "<div class='muted small'>Premiere のプロジェクト（_short_rNNNN.prproj）は Premiere のパネルが作る。XML は Filmora などでも開ける</div>",
     ],
     ['カット', lines((memo.cuts ?? []).map(([a, b], i) => `${i + 1}. ${esc(a)}〜${esc(b)}`))],
   ];

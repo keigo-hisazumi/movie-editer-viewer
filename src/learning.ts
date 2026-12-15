@@ -263,7 +263,7 @@ export function learnSection(v: VideoData, topicNames: Map<number, string>, base
     .filter((tc) => tc.learn || tc.lessons)
     .map((tc) => learnCard(tc, tc.cut?.title || (topicNames.get(tc.topic) ?? tc.name)));
   const empty =
-    "<p class=muted>この動画で学習したトピックはまだありません（カットを Filmora で微調整・仕上げて書き出し、「学習させる」を押すと、ここに出ます）。</p>";
+    "<p class=muted>この動画で学習したトピックはまだありません（studio でカットを直し、Premiere で仕上げてから「学習させる」を押すと、ここに出ます）。</p>";
   return foldSection(
     'learn',
     `学習${cards.length ? `（${cards.length} 本）` : ''}`,
