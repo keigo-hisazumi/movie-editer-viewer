@@ -144,7 +144,7 @@ function shortCard(s: Short, id: string = s.name): string {
     [
       'ファイル',
       lines((memo.files ?? []).map((f) => `<code>${esc(f.name)}</code>：${esc(f.desc)}`)) +
-        "<div class='muted small'>Premiere のプロジェクト（_short_rNNNN.prproj）は Premiere のパネルが作る。XML は Filmora などでも開ける</div>",
+        "<div class='muted small'>Premiere のプロジェクト（_short_rNNNN.prproj）は Premiere のパネルが作る</div>",
     ],
     ['カット', lines((memo.cuts ?? []).map(([a, b], i) => `${i + 1}. ${esc(a)}〜${esc(b)}`))],
   ];

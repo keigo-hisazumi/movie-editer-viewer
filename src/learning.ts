@@ -133,7 +133,7 @@ export function finishRows(f: Finish): [string, string][] {
     rows.push([
       '元動画のクリップが無い所',
       lines(f.gaps.map((g) => `${f1(g.start)}〜${f1(g.end)}秒${g.texts.length ? `：${esc(g.texts.join(' '))}` : ''}`)) +
-        "<div class='muted small'>Filmora が書き出さなかったクリップ（声と字幕はある）。ここで外したように見える文は残しているかもしれない</div>",
+        "<div class='muted small'>書き出した XML に入らなかったクリップかもしれない（声と字幕はある）。ここで外したように見える文は残しているかもしれない</div>",
     ]);
   }
   const st = f.caption_stats;
