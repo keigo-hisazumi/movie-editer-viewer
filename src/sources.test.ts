@@ -54,6 +54,7 @@ describe('activeRequests', () => {
   it('依頼の内容にトピックの番号を出す', () => {
     expect(requestLabel(req({ action: 'cut', video: 'a.mp4', topics: [2, 5] }))).toBe('カット（トピック 2・5）：a.mp4');
     expect(requestLabel(req({ action: 'topics', video: 'a.mp4' }))).toBe('トピック：a.mp4');
+    expect(requestLabel(req({ action: 'voice', video: 'a.mp4' }))).toBe('声の作り直し：a.mp4');
   });
 });
 

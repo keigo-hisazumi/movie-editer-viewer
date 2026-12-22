@@ -31,6 +31,8 @@ export function requestLabel(r: RequestDoc): string {
       return `学習${topics}：${r.video}`;
     case 'short':
       return `ショート${topics}：${r.video}`;
+    case 'voice':
+      return `声の作り直し：${r.video}`;
     default: // 廃止した依頼（前の candidates など）
       return `${r.action}：${r.video}`;
   }
