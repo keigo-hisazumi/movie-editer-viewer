@@ -4,10 +4,21 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>出力一覧</title>
+    <title>ME Viewer</title>
+    <!-- アイコン：タブは SVG、iOS のホーム画面は apple-touch-icon（180px・透明なし）、Android などは manifest -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <!-- iOS でホーム画面に追加したときの名前と、アドレスバーなしで開く設定 -->
+    <meta name="apple-mobile-web-app-title" content="ME Viewer" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#16181b" media="(prefers-color-scheme: dark)" />
   </head>
   <body>
-    <header><span class="crumb">出力一覧</span><span id="nav"></span><span id="user" class="user"></span></header>
+    <header><span class="crumb">ME Viewer</span><span id="nav"></span><span id="user" class="user"></span></header>
     <main id="app"><p class="muted">読み込み中…</p></main>
     <script type="module" src="/src/main.ts"></script>
   </body>
