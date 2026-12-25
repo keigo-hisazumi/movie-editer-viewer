@@ -12,6 +12,8 @@ import { SCHEMA, type RequestAction, type RequestDoc, type SourcesDoc, type Vide
 
 const BASE = import.meta.env.BASE_URL;
 const app = document.querySelector<HTMLElement>('#app')!;
+/** アプリの名前（タブのタイトル・上の帯の先頭。index.html の <title> と manifest も同じ名前） */
+const APP_NAME = 'ME Viewer';
 const crumb = document.querySelector<HTMLElement>('header .crumb')!;
 const nav = document.querySelector<HTMLElement>('#nav')!;
 const userBox = document.querySelector<HTMLElement>('#user')!;
@@ -22,7 +24,7 @@ new ResizeObserver(() => document.documentElement.style.setProperty('--head-h', 
 
 /** prepare は描いた直後・# の位置へ移動する前に呼ぶ（たたんだ所の開け閉めを戻す） */
 function show(body: string, crumbs: [string, string | null][] = [], tabs: [string, string][] = [], scroll = true, prepare?: () => void) {
-  crumb.innerHTML = [['出力一覧', BASE] as [string, string | null], ...crumbs]
+  crumb.innerHTML = [[APP_NAME, BASE] as [string, string | null], ...crumbs]
     .map(([t, u]) => (u ? `<a href="${esc(u)}">${esc(t)}</a>` : esc(t)))
     .join(' / ');
   nav.innerHTML = tabs.length
@@ -253,7 +255,7 @@ async function main() {
     app.innerHTML = '<p class=muted>読み込み中…</p>';
     try {
       if (!name) {
-        document.title = '出力一覧';
+        document.title = APP_NAME;
         const docs = await fb.listVideos();
         show('<div id=sources-box><p class=muted>元動画を読み込み中…</p></div>' + indexBody(docs, BASE) + `<div id=learning-box>${learningBody(undefined)}</div>`, [], [
           ['元動画', 'sources'],
@@ -264,7 +266,7 @@ async function main() {
         stopSources = () => stops.forEach((stop) => stop());
         return;
       }
-      document.title = name;
+      document.title = `${name} - ${APP_NAME}`;
       stopSources = watchVideo(fb, name);
     } catch (e) {
       show(`<p class=err>${esc(errorMessage(e))}</p>`);
