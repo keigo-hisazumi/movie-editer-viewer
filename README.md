@@ -23,11 +23,11 @@
 2. 公開先を開き、メールアドレスとパスワードでログインする。
 3. 一覧から動画を選ぶ。
 
-ブラウザから頼むには、Mac で [movie-editer-studio](https://github.com/keigo-hisazumi/movie-editer-studio) が常駐している必要があります（studio が movie-editer の `shorts serve --watch` を動かし続け、Mac をスリープさせません）。依頼は Firestore の `requests` に書かれ、serve が受け取って Claude Code で順に処理し、終わると動画のページに出ます。studio のホームはこのビューアと同じ画面で、studio から出した依頼もここに出ます。
+ブラウザから頼むには、本体（movie-editer の `shorts serve --watch`）が Mac に常駐している必要があります（`shorts setup service`）。依頼は Firestore の `requests` に書かれ、serve が受け取って Claude Code で順に処理し、終わると動画のページに出ます。家の中の Mac では [ME Hub](https://github.com/keigo-hisazumi/movie-editer-hub) がこのビューアと同じ画面を持ち（画面のコードの正本は ME Hub）、Hub から出した依頼もここに出ます。
 
 1. 「元動画」の一覧で「トピックを作る」を押す（文字起こしとトピック一覧だけを作る）
 2. 動画のページのトピック一覧で、ショートにするトピックにチェックを入れて「選んだトピックのカットを作る」を押す（Mac の `output/<動画名>/topic_XX/` に、カット（`edit.json` と XML）とタイトル案・見出しができる）
-3. Mac の studio でカットを開き、区間と字幕をフレーム単位で直して保存し、「ショートを作る」を押す（BGM・効果音・画像・字幕のスタイル・画面の文字の型を付けた Premiere のプロジェクトが `topic_XX/` にできる）
+3. Mac の ME Hub からカットを ME Studio で開き、区間と字幕をフレーム単位で直して保存し、「ショートを作る」を押す（BGM・効果音・画像・字幕のスタイル・画面の文字の型を付けた Premiere のプロジェクトが `topic_XX/` にできる）
 4. Premiere で仕上げて保存する（動画の書き出し・YouTube への投稿は手で行う）
 5. 動画のページで、そのトピックの「学習させる」を押す（仕上げたプロジェクトをカットと比べ、人が直したところを movie-editer の `cut_learning.md` に次からのカットの決め方として、仕上がりを `short_learning.md` に次からのショートの仕上げ方として書く。ショートは作らない）。読み取ったことは動画のページの「学習」に出る
 
@@ -73,15 +73,11 @@ npm test          # テスト
 ├── firestore.rules          # Firestore のルール（本人だけ読める・書けるのは依頼だけ）
 ├── index.html               # 画面の外枠
 └── src/
-    ├── main.ts              # ログインと画面の切り替え
-    ├── firebase.ts          # Firebase の初期化と読み込み・依頼の書き込み
-    ├── render.ts            # 一覧・動画ページの HTML
-    ├── sources.ts           # 元動画の一覧と依頼の HTML
-    ├── stages.ts            # 動画ページの段階式（トピックの選択・カット・ショート）の HTML
-    ├── format.ts            # 時刻などの表示用関数
-    ├── types.ts             # Firestore のデータの型（正本は movie-editer-schema。ビューアだけの形を足す）
-    └── style.css            # 見た目（movie-editer の serve と同じ）
+    ├── main.ts              # ログインと、画面に渡すデータの窓口（Firestore）
+    └── firebase.ts          # Firebase の初期化と読み込み・依頼の書き込み
 ```
+
+一覧・動画ページの画面（HTML・見た目・ボタン）は [movie-editer-hub](https://github.com/keigo-hisazumi/movie-editer-hub) の `src/screens/` が正本で、`package.json` の `movie-editer-hub` でコミットを pin して読み込みます（ME Hub と同じ画面。Hub だけのボタン（開く・削除など）はビューアには出ません）。画面を直すのは movie-editer-hub で、直したらここの pin を上げます（上げるまでビューアは前の画面のまま）。
 
 ## デプロイ
 

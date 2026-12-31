@@ -15,7 +15,7 @@ import {
   serverTimestamp,
   type Timestamp,
 } from 'firebase/firestore';
-import type { LearningDoc, RequestAction, RequestDoc, SourcesDoc, VideoDoc } from './types';
+import type { LearningDoc, RequestAction, RequestDoc, SourcesDoc, VideoDoc } from 'movie-editer-hub/src/screens/types';
 
 /** movie-editer の config.yaml の firebase.collection と合わせる */
 const COLLECTION = 'videos';
