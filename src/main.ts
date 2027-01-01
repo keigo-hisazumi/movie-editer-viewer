@@ -1,4 +1,4 @@
-// 画面の切り替え：メール/パスワードでログイン → 一覧（?v なし。元動画・依頼・出力一覧）／動画ごとのページ（?v=動画名）
+// 画面の切り替え：メール/パスワードでログイン → 一覧（?v なし。タブで動画一覧・依頼・出力一覧・学習。タブは URL の #）／動画ごとのページ（?v=動画名）
 // 一覧の画面のコードは movie-editer-hub（ME Hub）が正本で、package.json で pin して読み込む（src/screens/）。
 // ここにあるのはログインと、画面に渡すデータの窓口（Firestore、firebase.ts）だけ
 import 'movie-editer-hub/src/screens/style.css';
@@ -80,6 +80,8 @@ async function main() {
       port: firestorePort(fb),
       base: BASE,
       home: [APP_NAME, BASE],
+      tabbed: true, // ME Hub と同じタブ（動画一覧・依頼・出力一覧・学習）
+      tabLinks: true,
       ask: async (text) => confirm(text),
       warn: (_title, text) => alert(text),
       errorText: errorMessage,
