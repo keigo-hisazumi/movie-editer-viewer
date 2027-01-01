@@ -13,7 +13,7 @@
     "firebase": "^13.5.1"
   },
   "devDependencies": {
-    "movie-editer-hub": "github:keigo-hisazumi/movie-editer-hub#49743c3b52f897d2740e4ff7d8d291158bf38a80",
+    "movie-editer-hub": "github:keigo-hisazumi/movie-editer-hub#1fd8bd20b9ff599873abd9c945a686131e895568",
     "movie-editer-schema": "github:keigo-hisazumi/movie-editer-schema#fc5701f30788eba2f8da04e815a4280c87c7ba08",
     "typescript": "~6.0.3",
     "vite": "^8.4.6",
