@@ -28,8 +28,10 @@ service cloud.firestore {
       allow read: if isOwner();
       allow create: if isOwner()
         && request.resource.data.keys().hasOnly(['action', 'video', 'topics', 'status', 'created', 'by'])
-        && request.resource.data.action in ['topics', 'cut', 'learn', 'short', 'scan']
-        && (request.resource.data.action in ['cut', 'learn', 'short']) == ('topics' in request.resource.data)
+        && request.resource.data.action in ['topics', 'cut', 'learn', 'short', 'scan', 'delete']
+        && (request.resource.data.action in ['cut', 'learn', 'short', 'delete']) == ('topics' in request.resource.data)
+        // delete（動画一覧の「一覧を見る」の「削除」）はトピック 1 つだけ
+        && (request.resource.data.action != 'delete' || request.resource.data.topics.size() == 1)
         && (!('topics' in request.resource.data)
             || (request.resource.data.topics is list
                 && request.resource.data.topics.size() >= 1
