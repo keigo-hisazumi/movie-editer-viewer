@@ -78,6 +78,8 @@ async function main() {
     { crumb, nav, body: app },
     {
       port: firestorePort(fb),
+      // ME Studio は開けないので「開く」は出さない。カットの「削除」は依頼（delete）で Mac の本体に頼む
+      actions: { removeByRequest: true },
       base: BASE,
       home: [APP_NAME, BASE],
       tabbed: true, // ME Hub と同じタブ（動画一覧・依頼・出力一覧・学習）
