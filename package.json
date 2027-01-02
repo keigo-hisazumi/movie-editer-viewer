@@ -14,7 +14,7 @@
   },
   "devDependencies": {
     "movie-editer-hub": "github:keigo-hisazumi/movie-editer-hub#987302f90f3b6399047b0ef10a3baa9c897e449a",
-    "movie-editer-schema": "github:keigo-hisazumi/movie-editer-schema#7334f760a0cd2636224ce85fb9b9d3fffa23ae24",
+    "movie-editer-schema": "github:keigo-hisazumi/movie-editer-schema#c64f0f645732970e8102557b29b985e64cedbf93",
     "typescript": "~6.0.3",
     "vite": "^8.4.6",
     "vitest": "^5.1.2"
